@@ -1,22 +1,60 @@
 'use client';
-import { useEffect } from 'react';
+import { useEffect , useState} from 'react';
 
 export default function Home() {
+	const [ inputText, setInputText ] = useState('');
+	const [ detectedLanguage, setDetectedLanguage ] = useState('');
+
 	useEffect(() => {
 		const apiToken = process.env.API_TOKEN;
-		if ('ai' in self && 'translator' in self.ai) {
-			alert('True');
-		} else {
-			alert(false);
-		}
+		
 	});
+
+	if ('ai' in self && 'languageDetector' in self.ai)
+		// The Language Detector API is available.
+	} else {
+		// Run Server error page
+	}
+
+	//const languages = ['en', 'pt', 'es', 'ru', 'tr', 'fr'];
+	const languageDetectorCapabilities = await self.ai.languageDetector.capabilities();
+	const canDetect = languageDetectorCapabilities.capabilities;
+	let detector;
+	if (canDetect === 'no') {
+		// The language detector isn't usable.
+		// Server error
+	}
+	if (canDetect === 'readily') {
+		// The language detector can immediately be used.
+		detector = await self.ai.languageDetector.create();
+	} else {
+		// The language detector can be used after model download.
+		detector = await self.ai.languageDetector.create({
+			monitor(m) {
+				m.addEventListener('downloadprogress', (e) => {
+					console.log(`Downloaded ${e.loaded} of ${e.total} bytes.`);
+				});
+			},
+		});
+		await detector.ready;
+	}
+
+	const handleLanguageDetection = (e) => {
+		const userText = e.target.value;
+		const results = await detector.detect(userText);
+		setDetectedLanguage(results[0].detectedLanguage)
+		/*for (const result of results) {
+			console.log(result.detectedLanguage, result.confidence);
+		}*/
+	}
+
 
 	return (
 		<form>
-			<textarea className='border border-[#000] w-64 h-15'>
+			<textarea className='border border-[#000] w-64 h-15' value={inputText} onChange={handleLanguageDetection}>
 			</textarea>
 			<br/>
-			<button className='border border-[#000] w-15 h-15 p-1'>Translate</button>
+			<button className='border border-[#000] w-15 h-15 p-1'>{detectedLanguage}</button>
 			<br/>
 			<textarea className='border border-[#000] w-64 h-15 mt-2'>
 			</textarea>
