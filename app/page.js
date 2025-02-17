@@ -10,7 +10,7 @@ export default function Home() {
 		
 	});
 
-	if ('ai' in self && 'languageDetector' in self.ai)
+	if ('ai' in self && 'languageDetector' in self.ai) {
 		// The Language Detector API is available.
 	} else {
 		// Run Server error page
