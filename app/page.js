@@ -39,13 +39,17 @@ export default function Home() {
 		await detector.ready;
 	}
 
-	const handleLanguageDetection = (e) => {
-		const userText = e.target.value;
-		const results = await detector.detect(userText);
-		setDetectedLanguage(results[0].detectedLanguage)
-		/*for (const result of results) {
-			console.log(result.detectedLanguage, result.confidence);
-		}*/
+	const handleLanguageDetection = async (e) => {
+		try {
+			const userText = e.target.value;
+			const results = await detector.detect(userText);
+			setDetectedLanguage(results[0].detectedLanguage)
+			/*for (const result of results) {
+				console.log(result.detectedLanguage, result.confidence);
+			}*/
+		} catch(err) {
+			console.error('Error detecting language: ', err);
+		}
 	}
 
 
