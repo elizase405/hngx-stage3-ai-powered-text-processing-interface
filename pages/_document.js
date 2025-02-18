@@ -6,7 +6,7 @@ class MyDocument extends Document {
 			<Html lang='en'>
 				<Head>
 					<script dangerouslySetInnerHTML={{
-						_html: `
+						__html: `
 							window.API_TOKEN = "${process.env.NEXT_PUBLIC_API_TOKEN}";
 						`,
 					}}
