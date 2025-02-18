@@ -17,58 +17,104 @@ var _s = __turbopack_refresh__.signature();
 ;
 function Home() {
     _s();
+    const [inputText, setInputText] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])('');
+    const [detectedLanguage, setDetectedLanguage] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])('');
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
         "Home.useEffect": ()=>{
             const apiToken = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$build$2f$polyfills$2f$process$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"].env.API_TOKEN;
-            if ('ai' in self && 'translator' in self.ai) {
-                alert('True');
-            } else {
-                alert(false);
-            }
         }
     }["Home.useEffect"]);
+    if ('ai' in self && 'languageDetector' in self.ai) {
+        alert('yes');
+    } else {
+        alert('no');
+    }
+    let detector;
+    const initializer = async ()=>{
+        try {
+            //const languages = ['en', 'pt', 'es', 'ru', 'tr', 'fr'];
+            const languageDetectorCapabilities = await self.ai.languageDetector.capabilities();
+            const canDetect = languageDetectorCapabilities.capabilities;
+            if (canDetect === 'no') {
+            // The language detector isn't usable.
+            // Server error
+            }
+            if (canDetect === 'readily') {
+                // The language detector can immediately be used.
+                detector = await self.ai.languageDetector.create();
+            } else {
+                // The language detector can be used after model download.
+                detector = await self.ai.languageDetector.create({
+                    monitor (m) {
+                        m.addEventListener('downloadprogress', (e)=>{
+                            console.log(`Downloaded ${e.loaded} of ${e.total} bytes.`);
+                        });
+                    }
+                });
+                await detector.ready;
+            }
+        } catch (err) {
+            console.error('Error initializing detection model: ', err);
+        }
+    };
+    initializer();
+    const handleLanguageDetection = async (e)=>{
+        e.preventDefault();
+        try {
+            const userText = e.target.value;
+            const results = await detector.detect(userText);
+            setDetectedLanguage(results[0].detectedLanguage);
+        /*for (const result of results) {
+				console.log(result.detectedLanguage, result.confidence);
+			}*/ } catch (err) {
+            console.error('Error detecting language: ', err);
+        }
+    };
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("form", {
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("textarea", {
-                className: "border border-[#000] w-64 h-15"
+                className: "border border-[#000]",
+                onChange: handleLanguageDetection,
+                rows: "4",
+                cells: "10"
             }, void 0, false, {
                 fileName: "[project]/app/page.js",
-                lineNumber: 16,
+                lineNumber: 66,
                 columnNumber: 4
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("br", {}, void 0, false, {
                 fileName: "[project]/app/page.js",
-                lineNumber: 18,
+                lineNumber: 68,
                 columnNumber: 4
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                 className: "border border-[#000] w-15 h-15 p-1",
-                children: "Translate"
+                children: detectedLanguage
             }, void 0, false, {
                 fileName: "[project]/app/page.js",
-                lineNumber: 19,
+                lineNumber: 69,
                 columnNumber: 4
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("br", {}, void 0, false, {
                 fileName: "[project]/app/page.js",
-                lineNumber: 20,
+                lineNumber: 70,
                 columnNumber: 4
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("textarea", {
                 className: "border border-[#000] w-64 h-15 mt-2"
             }, void 0, false, {
                 fileName: "[project]/app/page.js",
-                lineNumber: 21,
+                lineNumber: 71,
                 columnNumber: 4
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/app/page.js",
-        lineNumber: 15,
+        lineNumber: 65,
         columnNumber: 3
     }, this);
 }
-_s(Home, "OD7bBpZva5O2jO+Puf00hKivP7c=");
+_s(Home, "f6JyWIn0fNu0vZmUH6OWYwPT//E=");
 _c = Home;
 var _c;
 __turbopack_refresh__.register(_c, "Home");

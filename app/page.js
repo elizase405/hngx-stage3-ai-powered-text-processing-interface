@@ -11,35 +11,43 @@ export default function Home() {
 	});
 
 	if ('ai' in self && 'languageDetector' in self.ai) {
-		// The Language Detector API is available.
+		alert('yes')
 	} else {
-		// Run Server error page
+		alert('no')
 	}
 
-	//const languages = ['en', 'pt', 'es', 'ru', 'tr', 'fr'];
-	const languageDetectorCapabilities = await self.ai.languageDetector.capabilities();
-	const canDetect = languageDetectorCapabilities.capabilities;
 	let detector;
-	if (canDetect === 'no') {
-		// The language detector isn't usable.
-		// Server error
-	}
-	if (canDetect === 'readily') {
-		// The language detector can immediately be used.
-		detector = await self.ai.languageDetector.create();
-	} else {
-		// The language detector can be used after model download.
-		detector = await self.ai.languageDetector.create({
-			monitor(m) {
-				m.addEventListener('downloadprogress', (e) => {
-					console.log(`Downloaded ${e.loaded} of ${e.total} bytes.`);
+	const initializer = async () => {
+		try {
+			//const languages = ['en', 'pt', 'es', 'ru', 'tr', 'fr'];
+			const languageDetectorCapabilities = await self.ai.languageDetector.capabilities();
+			const canDetect = languageDetectorCapabilities.capabilities;
+			if (canDetect === 'no') {
+				// The language detector isn't usable.
+				// Server error
+			}
+			if (canDetect === 'readily') {
+				// The language detector can immediately be used.
+				detector = await self.ai.languageDetector.create();
+			} else {
+				// The language detector can be used after model download.
+				detector = await self.ai.languageDetector.create({
+					monitor(m) {
+						m.addEventListener('downloadprogress', (e) => {
+							console.log(`Downloaded ${e.loaded} of ${e.total} bytes.`);
+						});
+					},
 				});
-			},
-		});
-		await detector.ready;
+				await detector.ready;
+			}
+		} catch (err) {
+			console.error('Error initializing detection model: ', err)
+		}
 	}
+	initializer()
 
 	const handleLanguageDetection = async (e) => {
+		e.preventDefault()
 		try {
 			const userText = e.target.value;
 			const results = await detector.detect(userText);
@@ -55,7 +63,7 @@ export default function Home() {
 
 	return (
 		<form>
-			<textarea className='border border-[#000] w-64 h-15' value={inputText} onChange={handleLanguageDetection}>
+			<textarea className='border border-[#000]' onChange={handleLanguageDetection} rows='4' cells='10'>
 			</textarea>
 			<br/>
 			<button className='border border-[#000] w-15 h-15 p-1'>{detectedLanguage}</button>
