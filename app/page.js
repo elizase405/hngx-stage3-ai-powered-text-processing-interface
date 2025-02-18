@@ -27,13 +27,16 @@ export default function Home() {
 				const canDetect = languageDetectorCapabilities.capabilities;
 				if (canDetect === 'no') {
 					// The language detector isn't usable.
+					alert('Cannot download...')
 					// Server error
 				}
 				if (canDetect === 'readily') {
 					// The language detector can immediately be used.
+					alert('ready!')
 					detector = await self.ai.languageDetector.create();
 				} else {
 					// The language detector can be used after model download.
+					alert('downloading...')
 					detector = await self.ai.languageDetector.create({
 						monitor(m) {
 							m.addEventListener('downloadprogress', (e) => {
@@ -44,7 +47,9 @@ export default function Home() {
 					await detector.ready;
 				}
 			}
+			alert('done...')
 		} catch (err) {
+			alert('error...')
 			console.error('Error initializing detection model: ', err)
 		}
 	}
