@@ -27,30 +27,37 @@ function Home() {
     let detector;
     const initializer = async ()=>{
         try {
-            if ("object" !== 'undefined' && 'ai' in self && self.ai.languageDetector) {
-                //const languages = ['en', 'pt', 'es', 'ru', 'tr', 'fr'];
-                const languageDetectorCapabilities = await self.ai.languageDetector.capabilities();
-                const canDetect = languageDetectorCapabilities.capabilities;
-                if (canDetect === 'no') {
-                    // The language detector isn't usable.
-                    alert('Cannot download...');
-                // Server error
-                }
-                if (canDetect === 'readily') {
-                    // The language detector can immediately be used.
-                    alert('ready!');
-                    detector = await self.ai.languageDetector.create();
-                } else {
-                    // The language detector can be used after model download.
-                    alert('downloading...');
-                    detector = await self.ai.languageDetector.create({
-                        monitor (m) {
-                            m.addEventListener('downloadprogress', (e)=>{
-                                console.log(`Downloaded ${e.loaded} of ${e.total} bytes.`);
-                            });
+            if ("TURBOPACK compile-time truthy", 1) {
+                alert('not equal to undefined');
+                if ('ai' in self) {
+                    alert('ai in self');
+                    if (self.ai.languageDetector) {
+                        alert('self.ai.languageDetector');
+                        //const languages = ['en', 'pt', 'es', 'ru', 'tr', 'fr'];
+                        const languageDetectorCapabilities = await self.ai.languageDetector.capabilities();
+                        const canDetect = languageDetectorCapabilities.capabilities;
+                        if (canDetect === 'no') {
+                            // The language detector isn't usable.
+                            alert('Cannot download...');
+                        // Server error
                         }
-                    });
-                    await detector.ready;
+                        if (canDetect === 'readily') {
+                            // The language detector can immediately be used.
+                            alert('ready!');
+                            detector = await self.ai.languageDetector.create();
+                        } else {
+                            // The language detector can be used after model download.
+                            alert('downloading...');
+                            detector = await self.ai.languageDetector.create({
+                                monitor (m) {
+                                    m.addEventListener('downloadprogress', (e)=>{
+                                        console.log(`Downloaded ${e.loaded} of ${e.total} bytes.`);
+                                    });
+                                }
+                            });
+                            await detector.ready;
+                        }
+                    }
                 }
             }
             alert('done...');
@@ -89,12 +96,12 @@ function Home() {
                 cells: "10"
             }, void 0, false, {
                 fileName: "[project]/app/page.js",
-                lineNumber: 76,
+                lineNumber: 83,
                 columnNumber: 4
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("br", {}, void 0, false, {
                 fileName: "[project]/app/page.js",
-                lineNumber: 78,
+                lineNumber: 85,
                 columnNumber: 4
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -102,25 +109,25 @@ function Home() {
                 children: detectedLanguage
             }, void 0, false, {
                 fileName: "[project]/app/page.js",
-                lineNumber: 79,
+                lineNumber: 86,
                 columnNumber: 4
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("br", {}, void 0, false, {
                 fileName: "[project]/app/page.js",
-                lineNumber: 80,
+                lineNumber: 87,
                 columnNumber: 4
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("textarea", {
                 className: "border border-[#000] w-64 h-15 mt-2"
             }, void 0, false, {
                 fileName: "[project]/app/page.js",
-                lineNumber: 81,
+                lineNumber: 88,
                 columnNumber: 4
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/app/page.js",
-        lineNumber: 75,
+        lineNumber: 82,
         columnNumber: 3
     }, this);
 }

@@ -13,30 +13,37 @@ export default function Home() {
 	let detector;
 	const initializer = async () => {
 		try {
-			if (typeof window !== 'undefined' && 'ai' in self && self.ai.languageDetector) {
-				//const languages = ['en', 'pt', 'es', 'ru', 'tr', 'fr'];
-				const languageDetectorCapabilities = await self.ai.languageDetector.capabilities();
-				const canDetect = languageDetectorCapabilities.capabilities;
-				if (canDetect === 'no') {
-					// The language detector isn't usable.
-					alert('Cannot download...')
-					// Server error
-				}
-				if (canDetect === 'readily') {
-					// The language detector can immediately be used.
-					alert('ready!')
-					detector = await self.ai.languageDetector.create();
-				} else {
-					// The language detector can be used after model download.
-					alert('downloading...')
-					detector = await self.ai.languageDetector.create({
-						monitor(m) {
-							m.addEventListener('downloadprogress', (e) => {
-								console.log(`Downloaded ${e.loaded} of ${e.total} bytes.`);
+			if (typeof window !== 'undefined') {
+				alert('not equal to undefined')
+				if ('ai' in self) {
+					alert('ai in self')
+					if (self.ai.languageDetector) {
+						alert('self.ai.languageDetector')
+						//const languages = ['en', 'pt', 'es', 'ru', 'tr', 'fr'];
+						const languageDetectorCapabilities = await self.ai.languageDetector.capabilities();
+						const canDetect = languageDetectorCapabilities.capabilities;
+						if (canDetect === 'no') {
+							// The language detector isn't usable.
+							alert('Cannot download...')
+							// Server error
+						}
+						if (canDetect === 'readily') {
+							// The language detector can immediately be used.
+							alert('ready!')
+							detector = await self.ai.languageDetector.create();
+						} else {
+							// The language detector can be used after model download.
+							alert('downloading...')
+							detector = await self.ai.languageDetector.create({
+								monitor(m) {
+									m.addEventListener('downloadprogress', (e) => {
+										console.log(`Downloaded ${e.loaded} of ${e.total} bytes.`);
+									});
+								},
 							});
-						},
-					});
-					await detector.ready;
+							await detector.ready;
+						}
+					}
 				}
 			}
 			alert('done...')
