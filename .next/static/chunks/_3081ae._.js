@@ -24,13 +24,6 @@ function Home() {
             const apiToken = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$build$2f$polyfills$2f$process$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"].env.API_TOKEN;
         }
     }["Home.useEffect"]);
-    if ("TURBOPACK compile-time truthy", 1) {
-        if ('ai' in self && 'languageDetector' in self.ai) {
-            alert('yes');
-        } else {
-            alert('no');
-        }
-    }
     let detector;
     const initializer = async ()=>{
         try {
@@ -67,6 +60,14 @@ function Home() {
         }
     };
     initializer();
+    if ("TURBOPACK compile-time truthy", 1) {
+        if ('ai' in self && 'languageDetector' in self.ai) {
+            alert('yes');
+        } else {
+            alert('no');
+            initializer();
+        }
+    }
     const handleLanguageDetection = async (e)=>{
         e.preventDefault();
         try {
@@ -88,12 +89,12 @@ function Home() {
                 cells: "10"
             }, void 0, false, {
                 fileName: "[project]/app/page.js",
-                lineNumber: 75,
+                lineNumber: 76,
                 columnNumber: 4
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("br", {}, void 0, false, {
                 fileName: "[project]/app/page.js",
-                lineNumber: 77,
+                lineNumber: 78,
                 columnNumber: 4
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -101,25 +102,25 @@ function Home() {
                 children: detectedLanguage
             }, void 0, false, {
                 fileName: "[project]/app/page.js",
-                lineNumber: 78,
+                lineNumber: 79,
                 columnNumber: 4
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("br", {}, void 0, false, {
                 fileName: "[project]/app/page.js",
-                lineNumber: 79,
+                lineNumber: 80,
                 columnNumber: 4
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("textarea", {
                 className: "border border-[#000] w-64 h-15 mt-2"
             }, void 0, false, {
                 fileName: "[project]/app/page.js",
-                lineNumber: 80,
+                lineNumber: 81,
                 columnNumber: 4
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/app/page.js",
-        lineNumber: 74,
+        lineNumber: 75,
         columnNumber: 3
     }, this);
 }

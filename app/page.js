@@ -10,14 +10,6 @@ export default function Home() {
 		
 	});
 
-	if (typeof window !== 'undefined') {
-		if ('ai' in self && 'languageDetector' in self.ai) {
-			alert('yes')
-		} else {
-			alert('no')
-		}
-	}
-
 	let detector;
 	const initializer = async () => {
 		try {
@@ -54,6 +46,15 @@ export default function Home() {
 		}
 	}
 	initializer()
+
+	if (typeof window !== 'undefined') {
+		if ('ai' in self && 'languageDetector' in self.ai) {
+			alert('yes')
+		} else {
+			alert('no');
+			initializer();
+		}
+	}
 
 	const handleLanguageDetection = async (e) => {
 		e.preventDefault()
