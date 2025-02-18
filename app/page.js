@@ -6,8 +6,8 @@ export default function Home() {
 	const [ detectedLanguage, setDetectedLanguage ] = useState('');
 
 	useEffect(() => {
-		const apiToken = process.env.API_TOKEN;
-		
+		const apiToken = process.env.NEXT_PUBLIC_API_TOKEN;
+		alert(apiToken);
 	});
 
 	let detector;
@@ -46,7 +46,7 @@ export default function Home() {
 					}
 				}
 			}
-			alert('done...')
+			alert('done');
 		} catch (err) {
 			alert(err)
 			console.error('Error initializing detection model: ', err)
@@ -80,7 +80,7 @@ export default function Home() {
 
 	return (
 		<form>
-			<textarea className='border border-[#000]' onChange={handleLanguageDetection} rows='4' cells='10'>
+			<textarea className='border border-[#000]' onChange={handleLanguageDetection} rows='4' cells='5'>
 			</textarea>
 			<br/>
 			<button className='border border-[#000] w-15 h-15 p-1'>{detectedLanguage}</button>
