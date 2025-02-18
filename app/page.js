@@ -7,12 +7,12 @@ export default function Home() {
 
 	useEffect(() => {
 		const apiToken = process.env.NEXT_PUBLIC_API_TOKEN;
-		alert(apiToken);
 	});
 
 	let detector;
 	const initializer = async () => {
 		try {
+			alert(process.env.NEXT_PUBLIC_API_TOKEN);
 			if (typeof window !== 'undefined') {
 				alert('not equal to undefined')
 				if ('ai' in self) {
