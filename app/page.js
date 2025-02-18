@@ -13,7 +13,7 @@ export default function Home() {
 	let detector;
 	const initializer = async () => {
 		try {
-			if (typeof window !== 'undefined') {
+			if (typeof window !== 'undefined' && 'ai' in self && self.ai.languageDetector) {
 				//const languages = ['en', 'pt', 'es', 'ru', 'tr', 'fr'];
 				const languageDetectorCapabilities = await self.ai.languageDetector.capabilities();
 				const canDetect = languageDetectorCapabilities.capabilities;

@@ -30,7 +30,7 @@ function Home() {
     let detector;
     const initializer = async ()=>{
         try {
-            if ("TURBOPACK compile-time falsy", 0) {
+            if ("undefined" !== 'undefined' && 'ai' in self && self.ai.languageDetector) {
                 "TURBOPACK unreachable";
             }
             alert('done...');
