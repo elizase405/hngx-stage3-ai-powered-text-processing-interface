@@ -10,35 +10,39 @@ export default function Home() {
 		
 	});
 
-	if ('ai' in self && 'languageDetector' in self.ai) {
-		alert('yes')
-	} else {
-		alert('no')
+	if (typeof window !== 'undefined') {
+		if ('ai' in self && 'languageDetector' in self.ai) {
+			alert('yes')
+		} else {
+			alert('no')
+		}
 	}
 
 	let detector;
 	const initializer = async () => {
 		try {
-			//const languages = ['en', 'pt', 'es', 'ru', 'tr', 'fr'];
-			const languageDetectorCapabilities = await self.ai.languageDetector.capabilities();
-			const canDetect = languageDetectorCapabilities.capabilities;
-			if (canDetect === 'no') {
-				// The language detector isn't usable.
-				// Server error
-			}
-			if (canDetect === 'readily') {
-				// The language detector can immediately be used.
-				detector = await self.ai.languageDetector.create();
-			} else {
-				// The language detector can be used after model download.
-				detector = await self.ai.languageDetector.create({
-					monitor(m) {
-						m.addEventListener('downloadprogress', (e) => {
-							console.log(`Downloaded ${e.loaded} of ${e.total} bytes.`);
-						});
-					},
-				});
-				await detector.ready;
+			if (typeof window !== 'undefined') {
+				//const languages = ['en', 'pt', 'es', 'ru', 'tr', 'fr'];
+				const languageDetectorCapabilities = await self.ai.languageDetector.capabilities();
+				const canDetect = languageDetectorCapabilities.capabilities;
+				if (canDetect === 'no') {
+					// The language detector isn't usable.
+					// Server error
+				}
+				if (canDetect === 'readily') {
+					// The language detector can immediately be used.
+					detector = await self.ai.languageDetector.create();
+				} else {
+					// The language detector can be used after model download.
+					detector = await self.ai.languageDetector.create({
+						monitor(m) {
+							m.addEventListener('downloadprogress', (e) => {
+								console.log(`Downloaded ${e.loaded} of ${e.total} bytes.`);
+							});
+						},
+					});
+					await detector.ready;
+				}
 			}
 		} catch (err) {
 			console.error('Error initializing detection model: ', err)
