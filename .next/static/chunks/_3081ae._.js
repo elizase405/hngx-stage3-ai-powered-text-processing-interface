@@ -55,7 +55,7 @@ function Home() {
             }
             alert('done...');
         } catch (err) {
-            alert('error...');
+            alert('Error initializing detection model: ', err);
             console.error('Error initializing detection model: ', err);
         }
     };
