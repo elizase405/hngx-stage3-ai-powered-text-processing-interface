@@ -111,7 +111,7 @@ export default function Home() {
 
 	return (
     <div className='min-w-full min-h-full lg:h-screen bg-[#FCCBD9]'>
-      <div className='text-3xl font-[poppins]'>Translator</h1>
+      <h1 className='text-3xl font-[poppins]'>Translator</h1>
       <form className='w-full flex flex-col items-center justify-between'>
         <div className='lg:w-[95%] relative'>
           <svg
