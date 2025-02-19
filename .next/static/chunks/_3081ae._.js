@@ -18,68 +18,59 @@ var _s = __turbopack_refresh__.signature();
 function Home() {
     _s();
     const [inputText, setInputText] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])('');
+    const [outputText, setOutputText] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])('');
+    const [loading, setLoading] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
     const [detectedLanguage, setDetectedLanguage] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])('');
+    const [selectedLanguage, setSelectedLanguage] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])('');
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
         "Home.useEffect": ()=>{
             const apiToken = ("TURBOPACK compile-time value", "Al6PfiY0Q9xTJCKRWhqEuY/j+9HMMgzvCAiUiAxTX+wsBYqo4E+Pyca0o5hLAgPaqT8SOzSCZ/HTemZRcFlfbwMAAAByeyJvcmlnaW4iOiJodHRwczovL3RleHQtcHJvY2Vzc2luZy1pbnRlcmZhY2UudmVyY2VsLmFwcDo0NDMiLCJmZWF0dXJlIjoiTGFuZ3VhZ2VEZXRlY3Rpb25BUEkiLCJleHBpcnkiOjE3NDk1OTk5OTl9");
-            alert(apiToken);
+            if ("TURBOPACK compile-time truthy", 1) {
+                if ('ai' in self && 'languageDetector' in self.ai && 'translator' in self.ai) {
+                    alert('yes');
+                } else {
+                    alert('no');
+                }
+            }
         }
-    }["Home.useEffect"]);
+    }["Home.useEffect"], []);
     let detector;
     const initializer = async ()=>{
         try {
-            if ("TURBOPACK compile-time truthy", 1) {
-                alert('not equal to undefined');
-                if ('ai' in self) {
-                    alert('ai in self');
-                    if (self.ai.languageDetector) {
-                        alert('self.ai.languageDetector');
-                        //const languages = ['en', 'pt', 'es', 'ru', 'tr', 'fr'];
-                        const languageDetectorCapabilities = await self.ai.languageDetector.capabilities();
-                        const canDetect = languageDetectorCapabilities.capabilities;
-                        if (canDetect === 'no') {
-                            // The language detector isn't usable.
-                            alert('Cannot download...');
-                        // Server error
-                        }
-                        if (canDetect === 'readily') {
-                            // The language detector can immediately be used.
-                            alert('ready!');
-                            detector = await self.ai.languageDetector.create();
-                        } else {
-                            // The language detector can be used after model download.
-                            alert('downloading...');
-                            detector = await self.ai.languageDetector.create({
-                                monitor (m) {
-                                    m.addEventListener('downloadprogress', (e)=>{
-                                        console.log(`Downloaded ${e.loaded} of ${e.total} bytes.`);
-                                    });
-                                }
+            if ("object" !== 'undefined' && 'ai' in self && self.ai.languageDetector) {
+                // Download Language Detector model
+                const languageDetectorCapabilities = await self.ai.languageDetector.capabilities();
+                const canDetect = languageDetectorCapabilities.capabilities;
+                if (canDetect === 'no') {
+                // The language detector isn't usable.
+                // Server error
+                }
+                if (canDetect === 'readily') {
+                    // The language detector can immediately be used.
+                    detector = await self.ai.languageDetector.create();
+                } else {
+                    // The language detector can be used after model download.
+                    detector = await self.ai.languageDetector.create({
+                        monitor (m) {
+                            m.addEventListener('downloadprogress', (e)=>{
+                                console.log(`Downloaded ${e.loaded} of ${e.total} bytes.`);
                             });
-                            await detector.ready;
                         }
-                    }
+                    });
+                    await detector.ready;
                 }
             }
-            alert('done');
         } catch (err) {
             alert(err);
             console.error('Error initializing detection model: ', err);
         }
     };
     initializer();
-    if ("TURBOPACK compile-time truthy", 1) {
-        if ('ai' in self && 'languageDetector' in self.ai) {
-            alert('yes');
-        } else {
-            alert('no');
-            initializer();
-        }
-    }
     const handleLanguageDetection = async (e)=>{
         e.preventDefault();
         try {
             const userText = e.target.value;
+            setInputText(userText);
             const results = await detector.detect(userText);
             setDetectedLanguage(results[0].detectedLanguage);
         /*for (const result of results) {
@@ -88,51 +79,291 @@ function Home() {
             console.error('Error detecting language: ', err);
         }
     };
-    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("form", {
-        children: [
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("textarea", {
-                className: "border border-[#000]",
-                onChange: handleLanguageDetection,
-                rows: "4",
-                cells: "5"
-            }, void 0, false, {
-                fileName: "[project]/app/page.js",
-                lineNumber: 83,
-                columnNumber: 4
-            }, this),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("br", {}, void 0, false, {
-                fileName: "[project]/app/page.js",
-                lineNumber: 85,
-                columnNumber: 4
-            }, this),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                className: "border border-[#000] w-15 h-15 p-1",
-                children: detectedLanguage
-            }, void 0, false, {
-                fileName: "[project]/app/page.js",
-                lineNumber: 86,
-                columnNumber: 4
-            }, this),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("br", {}, void 0, false, {
-                fileName: "[project]/app/page.js",
-                lineNumber: 87,
-                columnNumber: 4
-            }, this),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("textarea", {
-                className: "border border-[#000] w-64 h-15 mt-2"
-            }, void 0, false, {
-                fileName: "[project]/app/page.js",
-                lineNumber: 88,
-                columnNumber: 4
-            }, this)
-        ]
-    }, void 0, true, {
+    const handleSelectedLanguage = (e)=>{
+        setSelectedLanguage(e.target.value);
+        console.log(selectedLanguage);
+    };
+    const handleLanguageTranslation = async (e)=>{
+        e.preventDefault();
+        setLoading(true);
+        try {
+            let translator;
+            if ("TURBOPACK compile-time truthy", 1) {
+                // Download translator model
+                try {
+                    translator = await self.ai.translator.create({
+                        sourceLanguage: detectedLanguage,
+                        targetLanguage: selectedLanguage,
+                        monitor (m) {
+                            m.addEventListener('downloadprogress', (e)=>{
+                                console.log(`A Downloaded ${e.loaded} of ${e.total} bytes.`);
+                            });
+                        }
+                    });
+                } catch (err) {
+                    setOutputText('Cannot Translate unknown Language');
+                }
+            }
+            const translatorCapabilities = await self.ai.translator.capabilities();
+            if (translatorCapabilities.languagePairAvailable(detectedLanguage, selectedLanguage) === 'no') {
+                setOutputText(inputText);
+            } else {
+                setOutputText(await translator.translate(inputText));
+            }
+        } catch (err) {
+            setOutputText('Error translating: ', err);
+        }
+        setLoading(false);
+    };
+    const handleLanguageSummarizing = (e)=>{
+        e.preventDefault();
+        alert('active!');
+    };
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+        className: "w-full bg-[#FCCBD9]",
+        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("form", {
+            className: "relative w-full h-screen",
+            children: [
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h1", {
+                    className: "font-poppins text-3xl",
+                    children: "Translator"
+                }, void 0, false, {
+                    fileName: "[project]/app/page.js",
+                    lineNumber: 114,
+                    columnNumber: 5
+                }, this),
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                    className: "w-[50%]",
+                    children: [
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
+                            viewBox: "0 0 600 400",
+                            xmlns: "http://www.w3.org/2000/svg",
+                            fill: "#ECCBD9",
+                            stroke: "#fff",
+                            className: "stroke-4 drop-shadow-lg absolute right-14 top-2 w-[45%] animate-pulse",
+                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
+                                d: "M50,120 Q50,10 300,10 Q420,-20 500,80 Q580,160 500,240 Q600,320 400,380 Q200,400 150,300 Q10,220 50,120 Z"
+                            }, void 0, false, {
+                                fileName: "[project]/app/page.js",
+                                lineNumber: 119,
+                                columnNumber: 7
+                            }, this)
+                        }, void 0, false, {
+                            fileName: "[project]/app/page.js",
+                            lineNumber: 116,
+                            columnNumber: 6
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("textarea", {
+                            value: outputText,
+                            className: "absolute right-52 top-14 bg-transparent w-[25%] h-72 outline-none"
+                        }, void 0, false, {
+                            fileName: "[project]/app/page.js",
+                            lineNumber: 121,
+                            columnNumber: 6
+                        }, this)
+                    ]
+                }, void 0, true, {
+                    fileName: "[project]/app/page.js",
+                    lineNumber: 115,
+                    columnNumber: 5
+                }, this),
+                loading === false && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("select", {
+                    onChange: handleSelectedLanguage,
+                    defaultValue: selectedLanguage,
+                    className: "border border-[#fff] drop-shadow-lg w-24 h-24 p-1 absolute top-48 left-[700px] rounded-full text-lg bg-[#ECCBD9] outline-none appearance-none text-center cursor-pointer",
+                    children: [
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
+                            value: "en",
+                            children: "English"
+                        }, void 0, false, {
+                            fileName: "[project]/app/page.js",
+                            lineNumber: 127,
+                            columnNumber: 7
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
+                            value: "pt",
+                            children: "Portuguese"
+                        }, void 0, false, {
+                            fileName: "[project]/app/page.js",
+                            lineNumber: 128,
+                            columnNumber: 7
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
+                            value: "es",
+                            children: "Spanish"
+                        }, void 0, false, {
+                            fileName: "[project]/app/page.js",
+                            lineNumber: 129,
+                            columnNumber: 7
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
+                            value: "ru",
+                            children: "Russian"
+                        }, void 0, false, {
+                            fileName: "[project]/app/page.js",
+                            lineNumber: 130,
+                            columnNumber: 7
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
+                            value: "tr",
+                            children: "Turkish"
+                        }, void 0, false, {
+                            fileName: "[project]/app/page.js",
+                            lineNumber: 131,
+                            columnNumber: 7
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
+                            value: "fr",
+                            children: "French"
+                        }, void 0, false, {
+                            fileName: "[project]/app/page.js",
+                            lineNumber: 132,
+                            columnNumber: 7
+                        }, this)
+                    ]
+                }, void 0, true, {
+                    fileName: "[project]/app/page.js",
+                    lineNumber: 126,
+                    columnNumber: 6
+                }, this),
+                loading ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                    children: [
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
+                            viewBox: "0 0 1200 200",
+                            xmlns: "http://www.w3.org/2000/svg",
+                            fill: "#ECCBD9",
+                            className: "stroke-white stroke-4 drop-shadow-lg absolute top-60 left-[630px] animate-startPulse",
+                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
+                                cx: "40",
+                                cy: "160",
+                                r: "25"
+                            }, void 0, false, {
+                                fileName: "[project]/app/page.js",
+                                lineNumber: 136,
+                                columnNumber: 181
+                            }, this)
+                        }, void 0, false, {
+                            fileName: "[project]/app/page.js",
+                            lineNumber: 136,
+                            columnNumber: 6
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
+                            viewBox: "0 0 1200 200",
+                            xmlns: "http://www.w3.org/2000/svg",
+                            fill: "#ECCBD9",
+                            className: "stroke-white stroke-4 drop-shadow-lg absolute top-[220px] left-[720px] animate-startPulse",
+                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
+                                cx: "40",
+                                cy: "160",
+                                r: "25"
+                            }, void 0, false, {
+                                fileName: "[project]/app/page.js",
+                                lineNumber: 137,
+                                columnNumber: 186
+                            }, this)
+                        }, void 0, false, {
+                            fileName: "[project]/app/page.js",
+                            lineNumber: 137,
+                            columnNumber: 6
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
+                            viewBox: "0 0 1200 200",
+                            xmlns: "http://www.w3.org/2000/svg",
+                            fill: "#ECCBD9",
+                            className: "stroke-white stroke-4 drop-shadow-lg absolute top-[200px] left-[810px] animate-startPulse",
+                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
+                                cx: "40",
+                                cy: "160",
+                                r: "25"
+                            }, void 0, false, {
+                                fileName: "[project]/app/page.js",
+                                lineNumber: 138,
+                                columnNumber: 186
+                            }, this)
+                        }, void 0, false, {
+                            fileName: "[project]/app/page.js",
+                            lineNumber: 138,
+                            columnNumber: 6
+                        }, this)
+                    ]
+                }, void 0, true, {
+                    fileName: "[project]/app/page.js",
+                    lineNumber: 135,
+                    columnNumber: 7
+                }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                    className: "border border-[#fff] drop-shadow-lg w-24 h-24 p-1 absolute top-80 left-[700px] rounded-full text-lg bg-[#ECCBD9] outline-none",
+                    onClick: handleLanguageTranslation,
+                    children: "Translate"
+                }, void 0, false, {
+                    fileName: "[project]/app/page.js",
+                    lineNumber: 140,
+                    columnNumber: 7
+                }, this),
+                loading === false && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                    className: "border border-[#fff] drop-shadow-lg w-24 h-24 p-1 absolute top-[440px] left-[700px] rounded-full text-lg bg-[#ECCBD9] outline-none",
+                    onClick: handleLanguageSummarizing,
+                    children: "Summarize"
+                }, void 0, false, {
+                    fileName: "[project]/app/page.js",
+                    lineNumber: 142,
+                    columnNumber: 6
+                }, this),
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                    className: "absolute bottom-0 left-2 w-[90%]",
+                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: "inline-block w-[50%]",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
+                                viewBox: "0 0 600 400",
+                                xmlns: "http://www.w3.org/2000/svg",
+                                fill: "#ECCBD9",
+                                stroke: "#fff",
+                                className: "stroke-4 drop-shadow-lg absolute left-0 bottom-0 w-[50%] animate-float",
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
+                                    d: "M50,120 Q50,10 300,10 Q420,-20 500,80 Q580,160 500,240 Q600,320 400,380 Q200,400 150,300 Q10,220 50,120 Z"
+                                }, void 0, false, {
+                                    fileName: "[project]/app/page.js",
+                                    lineNumber: 148,
+                                    columnNumber: 8
+                                }, this)
+                            }, void 0, false, {
+                                fileName: "[project]/app/page.js",
+                                lineNumber: 145,
+                                columnNumber: 7
+                            }, this),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("textarea", {
+                                placeholder: "Enter Text...",
+                                className: "absolute bottom-28 left-48 w-[25%] bg-transparent h-72 outline-none",
+                                onChange: handleLanguageDetection
+                            }, void 0, false, {
+                                fileName: "[project]/app/page.js",
+                                lineNumber: 150,
+                                columnNumber: 7
+                            }, this)
+                        ]
+                    }, void 0, true, {
+                        fileName: "[project]/app/page.js",
+                        lineNumber: 144,
+                        columnNumber: 6
+                    }, this)
+                }, void 0, false, {
+                    fileName: "[project]/app/page.js",
+                    lineNumber: 143,
+                    columnNumber: 5
+                }, this)
+            ]
+        }, void 0, true, {
+            fileName: "[project]/app/page.js",
+            lineNumber: 113,
+            columnNumber: 4
+        }, this)
+    }, void 0, false, {
         fileName: "[project]/app/page.js",
-        lineNumber: 82,
+        lineNumber: 112,
         columnNumber: 3
     }, this);
 }
-_s(Home, "f6JyWIn0fNu0vZmUH6OWYwPT//E=");
+_s(Home, "YiYv8VOkuin4PlH2pZLoyaKZI/A=");
 _c = Home;
 var _c;
 __turbopack_refresh__.register(_c, "Home");

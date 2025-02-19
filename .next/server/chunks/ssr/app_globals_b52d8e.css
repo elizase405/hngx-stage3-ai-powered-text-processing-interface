@@ -301,12 +301,243 @@ img, video {
   display: none;
 }
 
-.mt-2 {
-  margin-top: .5rem;
+.absolute {
+  position: absolute;
 }
 
-.w-64 {
-  width: 16rem;
+.relative {
+  position: relative;
+}
+
+.bottom-0 {
+  bottom: 0;
+}
+
+.bottom-28 {
+  bottom: 7rem;
+}
+
+.left-0 {
+  left: 0;
+}
+
+.left-2 {
+  left: .5rem;
+}
+
+.left-48 {
+  left: 12rem;
+}
+
+.left-\[600px\] {
+  left: 600px;
+}
+
+.left-\[700px\] {
+  left: 700px;
+}
+
+.left-\[800px\] {
+  left: 800px;
+}
+
+.right-14 {
+  right: 3.5rem;
+}
+
+.right-52 {
+  right: 13rem;
+}
+
+.top-14 {
+  top: 3.5rem;
+}
+
+.top-2 {
+  top: .5rem;
+}
+
+.top-60 {
+  top: 15rem;
+}
+
+.top-80 {
+  top: 20rem;
+}
+
+.top-\[200px\] {
+  top: 200px;
+}
+
+.top-\[220px\] {
+  top: 220px;
+}
+
+.left-\[750px\] {
+  left: 750px;
+}
+
+.left-\[650px\] {
+  left: 650px;
+}
+
+.top-\[210px\] {
+  top: 210px;
+}
+
+.left-\[670px\] {
+  left: 670px;
+}
+
+.left-\[630px\] {
+  left: 630px;
+}
+
+.left-\[640px\] {
+  left: 640px;
+}
+
+.left-\[620px\] {
+  left: 620px;
+}
+
+.left-\[710px\] {
+  left: 710px;
+}
+
+.left-\[720px\] {
+  left: 720px;
+}
+
+.left-\[810px\] {
+  left: 810px;
+}
+
+.top-52 {
+  top: 13rem;
+}
+
+.top-56 {
+  top: 14rem;
+}
+
+.top-48 {
+  top: 12rem;
+}
+
+.top-96 {
+  top: 24rem;
+}
+
+.top-\[300px\] {
+  top: 300px;
+}
+
+.top-\[400px\] {
+  top: 400px;
+}
+
+.top-\[430px\] {
+  top: 430px;
+}
+
+.top-\[440px\] {
+  top: 440px;
+}
+
+.inline-block {
+  display: inline-block;
+}
+
+.h-24 {
+  height: 6rem;
+}
+
+.h-72 {
+  height: 18rem;
+}
+
+.h-screen {
+  height: 100vh;
+}
+
+.w-24 {
+  width: 6rem;
+}
+
+.w-\[25\%\] {
+  width: 25%;
+}
+
+.w-\[45\%\] {
+  width: 45%;
+}
+
+.w-\[50\%\] {
+  width: 50%;
+}
+
+.w-\[90\%\] {
+  width: 90%;
+}
+
+.w-full {
+  width: 100%;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float {
+  animation: 3s ease-in-out infinite float;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: .5;
+    transform: scale(1.05);
+  }
+
+  0%, 100% {
+    transform: scale(1);
+  }
+}
+
+.animate-pulse {
+  animation: 3s infinite pulse;
+}
+
+@keyframes startPulse {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(50px);
+  }
+}
+
+.animate-startPulse {
+  animation: 1s ease-in-out infinite startPulse;
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.appearance-none {
+  appearance: none;
+}
+
+.rounded-full {
+  border-radius: 9999px;
 }
 
 .border {
@@ -318,13 +549,108 @@ img, video {
   border-color: rgb(0 0 0 / var(--tw-border-opacity, 1));
 }
 
+.border-\[\#fff\] {
+  --tw-border-opacity: 1;
+  border-color: rgb(255 255 255 / var(--tw-border-opacity, 1));
+}
+
+.bg-\[\#ECCBD9\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(236 203 217 / var(--tw-bg-opacity, 1));
+}
+
+.bg-\[\#FCCBD9\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(252 203 217 / var(--tw-bg-opacity, 1));
+}
+
+.bg-transparent {
+  background-color: #0000;
+}
+
+.bg-\[\#000\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(0 0 0 / var(--tw-bg-opacity, 1));
+}
+
+.bg-\[\#1b1b1f\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(27 27 31 / var(--tw-bg-opacity, 1));
+}
+
+.bg-\[\#505051\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(80 80 81 / var(--tw-bg-opacity, 1));
+}
+
+.stroke-white {
+  stroke: #fff;
+}
+
 .p-1 {
   padding: .25rem;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.font-\[poppins\] {
+  font-family: poppins;
+}
+
+.font-\[sigmar\] {
+  font-family: sigmar;
+}
+
+.font-\[roboto\] {
+  font-family: roboto;
+}
+
+.font-\[raleway\] {
+  font-family: raleway;
+}
+
+.font-\[jejumyeong\] {
+  font-family: jejumyeong;
+}
+
+.font-\[jejumyeongjo\] {
+  font-family: jejumyeongjo;
+}
+
+.font-\[montserrat\] {
+  font-family: montserrat;
+}
+
+.text-lg {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+}
+
+.text-2xl {
+  font-size: 1.5rem;
+  line-height: 2rem;
+}
+
+.text-3xl {
+  font-size: 1.875rem;
+  line-height: 2.25rem;
 }
 
 .antialiased {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.outline-none {
+  outline: 2px solid #0000;
+  outline-offset: 2px;
+}
+
+.drop-shadow-lg {
+  --tw-drop-shadow: drop-shadow(0 10px 8px #0000000a) drop-shadow(0 4px 3px #0000001a);
+  filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
 }
 
 /*# sourceMappingURL=app_globals_b52d8e.css.map*/
