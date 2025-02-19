@@ -1,5 +1,11 @@
 'use client';
-import { useEffect , useState} from 'react';
+import { useEffect , useState } from 'react';
+import { Playfair_Display } from '@next/font/google';
+
+const playfair = Playfair_Display({
+	subsetd: ["latin"],
+	weight: ["400", "700"]
+})
 
 export default function Home() {
 	const [ inputText, setInputText ] = useState('');
@@ -110,49 +116,47 @@ export default function Home() {
 	}
 
 	return (
-		<div className='w-full bg-[#FCCBD9]'>
-			<form className='relative w-full h-screen'>
-				<h1 className='font-poppins text-3xl'>Translator</h1>
-				<div className='w-[50%]'>
-					<svg
-						viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg" fill='#ECCBD9' stroke='#fff' className="stroke-4 drop-shadow-lg absolute right-14 top-2 w-[45%] animate-pulse">
-						{/* Main Thought Bubble */}
-						<path d="M50,120 Q50,10 300,10 Q420,-20 500,80 Q580,160 500,240 Q600,320 400,380 Q200,400 150,300 Q10,220 50,120 Z" />
-					</svg>
-					<textarea value={outputText} className='absolute right-52 top-14 bg-transparent w-[25%] h-72 outline-none'>
-					</textarea>
-					{/*<button className='border border-[#000] w-15 h-15 p-1'>{detectedLanguage}</button>*/}
-				</div>
-				{loading === false && 
-					<select onChange={handleSelectedLanguage} defaultValue={selectedLanguage} className='border border-[#fff] drop-shadow-lg w-24 h-24 p-1 absolute top-48 left-[700px] rounded-full text-lg bg-[#ECCBD9] outline-none appearance-none text-center cursor-pointer'>
-						<option value='en'>English</option>
-						<option value='pt'>Portuguese</option>
-						<option value='es'>Spanish</option>
-						<option value='ru'>Russian</option>
-						<option value='tr'>Turkish</option>
-						<option value='fr'>French</option>
-					</select>}
-				{loading 
-				? <div>
-					<svg viewBox="0 0 1200 200" xmlns="http://www.w3.org/2000/svg" fill='#ECCBD9' className='stroke-white stroke-4 drop-shadow-lg absolute top-60 left-[630px] animate-startPulse'><circle cx="40" cy="160" r="25" /></svg>
-					<svg viewBox="0 0 1200 200" xmlns="http://www.w3.org/2000/svg" fill='#ECCBD9' className='stroke-white stroke-4 drop-shadow-lg absolute top-[220px] left-[720px] animate-startPulse'><circle cx="40" cy="160" r="25" /></svg>
-					<svg viewBox="0 0 1200 200" xmlns="http://www.w3.org/2000/svg" fill='#ECCBD9' className='stroke-white stroke-4 drop-shadow-lg absolute top-[200px] left-[810px] animate-startPulse'><circle cx="40" cy="160" r="25" /></svg>
-				</div>
-				: <button className='border border-[#fff] drop-shadow-lg w-24 h-24 p-1 absolute top-80 left-[700px] rounded-full text-lg bg-[#ECCBD9] outline-none' onClick={handleLanguageTranslation}>Translate</button>}
-				{loading === false && 
-					<button className='border border-[#fff] drop-shadow-lg w-24 h-24 p-1 absolute top-[440px] left-[700px] rounded-full text-lg bg-[#ECCBD9] outline-none' onClick={handleLanguageSummarizing}>Summarize</button>}
-				<div className='absolute bottom-0 left-2 w-[90%]'>
-					<div className='inline-block w-[50%]'>
-						<svg
-							viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg" fill='#ECCBD9' stroke='#fff' className="stroke-4 drop-shadow-lg absolute left-0 bottom-0 w-[50%] animate-float">
-							{/* Main Thought Bubble */}
-							<path d="M50,120 Q50,10 300,10 Q420,-20 500,80 Q580,160 500,240 Q600,320 400,380 Q200,400 150,300 Q10,220 50,120 Z" />
-						</svg>
-						<textarea placeholder='Enter Text...' className='absolute bottom-28 left-48 w-[25%] bg-transparent h-72 outline-none' onChange={handleLanguageDetection}>
-						</textarea>
-					</div>
-				</div>
-			</form>
-		</div>
+    <div className='min-w-full min-h-full lg:h-screen bg-[#FCCBD9]'>
+      <div className='text-3xl'><h1 className={playfair.className}>Translator</h1></div>
+      <form className='w-full flex flex-col items-center justify-between'>
+        <div className='lg:w-[95%] relative'>
+          <svg
+            viewBox='0 0 600 400' xmlns='http://www.w3.org/2000/svg' fill='#ECCBD9' stroke='#fff' 
+            className='stroke-4 drop-shadow-lg w-full h-64 lg:h-auto lg:w-[45%] lg:absolute lg:top-0 lg:right-0 animate-pulse'>
+            <path d='M50,120 Q50,10 300,10 Q420,-20 500,80 Q580,160 500,240 Q600,320 400,380 Q200,400 150,300 Q10,220 50,120 Z' />
+          </svg>
+          <textarea value={outputText} className='absolute top-20 left-24 lg:top-14 left-52 md:left-96 lg:left-auto lg:right-32 bg-transparent w-[40%] md:w-[20%] lg:w-[25%] h-28 outline-none'></textarea>
+        </div>
+        <div className='mb-8 md:my-10 lg:my-0 flex text-base md:text-lg'>
+          {loading === false && 
+            <select onChange={handleSelectedLanguage} defaultValue={selectedLanguage} 
+              className='border border-[#fff] drop-shadow-lg w-20 h-20 md:w-24 md:h-24 p-1 lg:absolute lg:top-32 lg:left-1/2 rounded-full bg-[#ECCBD9] outline-none appearance-none text-center cursor-pointer'>
+              <option value='en'>English</option>
+              <option value='pt'>Portuguese</option>
+              <option value='es'>Spanish</option>
+              <option value='ru'>Russian</option>
+              <option value='tr'>Turkish</option>
+              <option value='fr'>French</option>
+            </select>}
+          {loading 
+            ? <div>
+                <svg viewBox='0 0 1200 200' xmlns='http://www.w3.org/2000/svg' fill='#ECCBD9' className='stroke-white stroke-4 drop-shadow-lg lg:absolute lg:top-60 lg:left-[630px] animate-startPulse'><circle cx='40' cy='160' r='25' /></svg>
+                <svg viewBox='0 0 1200 200' xmlns='http://www.w3.org/2000/svg' fill='#ECCBD9' className='stroke-white stroke-4 drop-shadow-lg lg:absolute lg:top-[220px] lg:left-[720px] animate-startPulse'><circle cx='40' cy='160' r='25' /></svg>
+                <svg viewBox='0 0 1200 200' xmlns='http://www.w3.org/2000/svg' fill='#ECCBD9' className='stroke-white stroke-4 drop-shadow-lg lg:absolute lg:top-[200px] lg:left-[810px] animate-startPulse'><circle cx='40' cy='160' r='25' /></svg>
+              </div>
+            : <button className='border border-[#fff] drop-shadow-lg w-20 h-20 md:w-24 md:h-24 p-1 lg:absolute lg:top-64 lg:left-1/2 rounded-full bg-[#ECCBD9] outline-none mx-4 md:mx-6 lg:mx-0' onClick={handleLanguageTranslation}>Translate</button>}
+          {loading === false && 
+            <button className='border border-[#fff] drop-shadow-lg w-20 h-20 md:w-24 md:h-24 p-1 lg:absolute lg:top-96 lg:left-1/2 rounded-full overflow-hidden bg-[#ECCBD9] outline-none' onClick={handleLanguageSummarizing}>Summarize</button>}
+        </div>
+        <div className='lg:absolute lg:bottom-0 lg:left-0 lg:w-[100%] flex lg:flex-row-reverse'>
+          <svg
+            viewBox='0 0 600 400' xmlns='http://www.w3.org/2000/svg' fill='#ECCBD9' stroke='#fff' 
+            className='stroke-4 drop-shadow-lg h-64 lg:h-auto lg:w-[45%] lg:absolute lg:bottom-0 lg:left-0 animate-float mt-10 md:mt-0'>
+            <path d='M50,120 Q50,10 300,10 Q420,-20 500,80 Q580,160 500,240 Q600,320 400,380 Q200,400 150,300 Q10,220 50,120 Z' />
+          </svg>
+          <textarea placeholder='Enter Text...' className='absolute left-36 bottom-16 md:bottom-38 md:left-72 w-[34%] md:w-[21%] lg:left-36 lg:bottom-36 bg-transparent h-40 outline-none' onChange={handleLanguageDetection}></textarea>
+        </div>
+      </form>
+    </div>
   );
 }
