@@ -9,7 +9,8 @@ export default function Home() {
 	const [ selectedLanguage, setSelectedLanguage ] = useState('');
 
 	useEffect(() => {
-		const apiToken = process.env.NEXT_PUBLIC_API_TOKEN;
+		const detectionToken = process.env.NEXT_PUBLIC_DETECTION_API;
+		const translationToken = process.env.NEXT_PUBLIC_TRANSLATION_API;
 		if (typeof window !== 'undefined') {
 			if ('ai' in self && 'languageDetector' in self.ai && 'translator' in self.ai) {
 				alert('yes')
