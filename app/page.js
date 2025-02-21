@@ -1,11 +1,14 @@
 'use client';
 import { useEffect , useState } from 'react';
+import { FaMoon } from 'react-icons/fa';
+import { IoSunnyOutline } from 'react-icons/io5';
 
 export default function Home() {
 	const [ bgColor, setBgColor ] = useState('#FCCBD9');
 	const [ svgColor, setSVGColor ] = useState('#ECCBD9');
 	const [ textColor, setTextColor ] = useState('#000');
 	const [ darkMode, setDarkMode ] = useState(false);
+	const [ error, setError ] = useState('');
 	const [ inputText, setInputText ] = useState('');
 	const [ outputText, setOutputText ] = useState('');
 	const [ loading, setLoading ] = useState(false);
@@ -17,9 +20,9 @@ export default function Home() {
 		const translationToken = process.env.NEXT_PUBLIC_TRANSLATION_API;
 		if (typeof window !== 'undefined') {
 			if ('ai' in self && 'languageDetector' in self.ai && 'translator' in self.ai) {
-				alert('yes')
+				//alert('yes')
 			} else {
-				alert('no');
+				//alert('no');
 			}
 		}
 	}, []);
@@ -77,35 +80,40 @@ export default function Home() {
 	}
 	const handleLanguageTranslation = async (e) => {
 		e.preventDefault();
-		setLoading(true);
-		try {
-			let translator
-			if (typeof window !== 'undefined') {
-				// Download translator model
-				try {
-					translator = await self.ai.translator.create({
-						sourceLanguage: detectedLanguage,
-						targetLanguage: selectedLanguage,
-						monitor(m) {
-							m.addEventListener('downloadprogress', (e) => {
-								console.log(`A Downloaded ${e.loaded} of ${e.total} bytes.`);
-							});
-						},
-					})
-				} catch (err) {
-					setOutputText('Cannot Translate unknown Language')
+		if (inputText.trim() === '') {
+			setError('Please Input text!')
+			setTimeout(() => setError(''), 3000)
+		} else {
+			setLoading(true);
+			try {
+				let translator
+				if (typeof window !== 'undefined') {
+					// Download translator model
+					try {
+						translator = await self.ai.translator.create({
+							sourceLanguage: detectedLanguage,
+							targetLanguage: selectedLanguage,
+							monitor(m) {
+								m.addEventListener('downloadprogress', (e) => {
+									console.log(`A Downloaded ${e.loaded} of ${e.total} bytes.`);
+								});
+							},
+						})
+					} catch (err) {
+						setOutputText('Cannot Translate unknown Language')
+					}
 				}
+				const translatorCapabilities = await self.ai.translator.capabilities();
+				if (translatorCapabilities.languagePairAvailable(detectedLanguage, selectedLanguage) === 'no') {
+					setOutputText(inputText);
+				} else {
+					setOutputText(await translator.translate(inputText));
+				}
+			} catch (err) {
+				setOutputText('Error translating')
 			}
-			const translatorCapabilities = await self.ai.translator.capabilities();
-			if (translatorCapabilities.languagePairAvailable(detectedLanguage, selectedLanguage) === 'no') {
-				setOutputText(inputText);
-			} else {
-				setOutputText(await translator.translate(inputText));
-			}
-		} catch (err) {
-			setOutputText('Error translating')
+			setLoading(false);
 		}
-		setLoading(false);
 	}
 
 	const handleLanguageSummarizing = (e) => {
@@ -113,14 +121,16 @@ export default function Home() {
 		() => setBgColor('#1b1b1f')
 		alert('active!')
 	}
-	const handleDarkMode = () => {
+	const handleDarkMode = (e) => {
+		e.preventDefault()
 		setBgColor('#1B1B1F')
 		setSVGColor('#29292b')
 		setTextColor('#FFF')
 		setDarkMode(!darkMode)
 		console.log('dark')
 	}
-	const handleLightMode = () => {
+	const handleLightMode = (e) => {
+		e.preventDefault();
 		setBgColor('#FCCBD9')
 		setSVGColor('#ECCBD9')
 		setTextColor('#000')
@@ -132,8 +142,9 @@ export default function Home() {
     <div className='min-w-full min-h-full lg:h-screen' style={{background: `${bgColor}`, color: `${textColor}`}}>
       <h1 className='text-4xl lg:text-7xl font-[poppins] text-center py-4 lg:absolute lg:left-32 lg:top-32'>Translator</h1>
       <form className='w-full flex flex-col items-center justify-between'>
-		{darkMode ? <button onClick={handleDarkMode} className='self-end m-4'>D</button>
-				   : <button onClick={handleLightMode} className='self-end m-4'>L</button>}
+		{darkMode 
+			? <button onClick={handleDarkMode} className='absolute top-6 right-0 md:block lg:self-end mx-4 lg:m-4'><IoSunnyOutline size={20}/></button>
+			: <button onClick={handleLightMode} className='absolute top-6 right-0 md:block lg:self-end mx-4 lg:m-4'><FaMoon size={20} /></button>}
         <div className='lg:w-[95%] relative lg:mt-8'>
           <svg
             viewBox='0 0 600 400' xmlns='http://www.w3.org/2000/svg' fill={`${svgColor}`} stroke='#fff' 
@@ -145,7 +156,7 @@ export default function Home() {
         <div className='md:my-10 lg:my-0 flex text-base md:text-lg text-center'>
           {loading === false && 
             <select onChange={handleSelectedLanguage} defaultValue={selectedLanguage} 
-              className='border border-[#fff] drop-shadow-lg w-20 h-20 md:w-24 md:h-24 p-1 lg:absolute lg:top-32 lg:left-1/2 rounded-full bg-[#ECCBD9] outline-none appearance-none cursor-pointer' style={{background: `${svgColor}`}}>
+              className='border border-[#fff] drop-shadow-lg w-20 h-20 md:w-24 md:h-24 p-1 lg:absolute lg:top-32 lg:left-1/2 rounded-full bg-[#ECCBD9] outline-none appearance-none cursor-pointer text-center' style={{background: `${svgColor}`}}>
               <option value='en'>English</option>
               <option value='pt'>Portuguese</option>
               <option value='es'>Spanish</option>
@@ -169,6 +180,7 @@ export default function Home() {
             className='stroke-4 drop-shadow-lg h-64 lg:h-auto lg:w-[45%] lg:absolute lg:bottom-0 lg:left-0 animate-float mt-6 md:mt-0'>
             <path d='M50,120 Q50,10 300,10 Q420,-20 500,80 Q580,160 500,240 Q600,320 400,380 Q200,400 150,300 Q10,220 50,120 Z' />
           </svg>
+		  <p className='absolute text-red-800 mb-2 left-28 bottom-24 md:bottom-20 md:left-80 w-[50%] md:w-[29%] lg:w-[21%] lg:left-36 lg:bottom-36 lg:bottom-40 bg-transparent h-28 md:h-34 lg:h-40 outline-none'>{error}</p>
           <textarea placeholder='Enter Text...' className='absolute left-28 bottom-20 md:bottom-16 md:left-80 w-[50%] md:w-[29%] lg:w-[21%] lg:left-36 lg:bottom-36 bg-transparent h-28 md:h-34 lg:h-40 outline-none' onChange={handleLanguageDetection}></textarea>
         </div>
       </form>

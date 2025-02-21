@@ -648,6 +648,18 @@ img, video {
   left: 7rem;
 }
 
+.top-10 {
+  top: 2.5rem;
+}
+
+.top-8 {
+  top: 2rem;
+}
+
+.top-6 {
+  top: 1.5rem;
+}
+
 .z-10 {
   z-index: 10;
 }
@@ -743,6 +755,10 @@ img, video {
 
 .mr-20 {
   margin-right: 5rem;
+}
+
+.mb-2 {
+  margin-bottom: .5rem;
 }
 
 .inline-block {
@@ -1256,6 +1272,11 @@ img, video {
   color: rgb(255 255 255 / var(--tw-text-opacity, 1));
 }
 
+.text-red-800 {
+  --tw-text-opacity: 1;
+  color: rgb(153 27 27 / var(--tw-text-opacity, 1));
+}
+
 .antialiased {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -1405,6 +1426,10 @@ img, video {
     bottom: 13rem;
   }
 
+  .md\:bottom-24 {
+    bottom: 6rem;
+  }
+
   .md\:my-10 {
     margin-top: 2.5rem;
     margin-bottom: 2.5rem;
@@ -1417,6 +1442,14 @@ img, video {
 
   .md\:mt-0 {
     margin-top: 0;
+  }
+
+  .md\:mb-2 {
+    margin-bottom: .5rem;
+  }
+
+  .md\:block {
+    display: block;
   }
 
   .md\:h-24 {
@@ -1699,6 +1732,14 @@ img, video {
     left: 8rem;
   }
 
+  .lg\:bottom-40 {
+    bottom: 10rem;
+  }
+
+  .lg\:m-4 {
+    margin: 1rem;
+  }
+
   .lg\:mx-0 {
     margin-left: 0;
     margin-right: 0;
@@ -1804,6 +1845,10 @@ img, video {
 
   .lg\:flex-row-reverse {
     flex-direction: row-reverse;
+  }
+
+  .lg\:self-end {
+    align-self: flex-end;
   }
 
   .lg\:p-10 {
