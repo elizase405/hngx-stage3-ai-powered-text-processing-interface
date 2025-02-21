@@ -71,6 +71,7 @@ export default function Home() {
 				console.log(result.detectedLanguage, result.confidence);
 			}*/
 		} catch(err) {
+			setError('Error detecting language')
 			console.error('Error detecting language: ', err);
 		}
 	}
@@ -136,7 +137,10 @@ export default function Home() {
 
 	return (
     <div className='min-w-full min-h-full lg:h-screen' style={{background: `${bgColor}`, color: `${textColor}`}}>
-      <h1 className='text-4xl lg:text-7xl font-[poppins] text-center py-4 lg:absolute lg:left-32 lg:top-32'>Translator</h1>
+      <h1 className='text-4xl lg:text-7xl font-[poppins] text-center pt-4 lg:absolute lg:left-32 lg:top-32'>Translator</h1>
+	  {error === ''
+		? <p className='font-[poppins] text-center pt-1 pb-5 lg:absolute lg:left-32 lg:top-52'>Detected Language: {detectedLanguage}</p>
+		: <p className='font-[poppins] text-center text-red-500 pt-1 pb-5 lg:absolute lg:left-32 lg:top-52'>Detected Language: {error}</p>}
       <form className='w-full flex flex-col items-center justify-between'>
 		{darkMode 
 			? <button onClick={handleDarkMode} className='absolute top-6 right-0 md:block lg:self-end mx-4 lg:m-4'><FaMoon size={20} /></button>
@@ -179,7 +183,7 @@ export default function Home() {
             className='stroke-4 drop-shadow-lg h-64 lg:h-auto lg:w-[45%] lg:absolute lg:bottom-0 lg:left-0 animate-float mt-6 md:mt-0'>
             <path d='M50,120 Q50,10 300,10 Q420,-20 500,80 Q580,160 500,240 Q600,320 400,380 Q200,400 150,300 Q10,220 50,120 Z' />
           </svg>
-		  <p className='absolute text-red-800 mb-2 left-28 bottom-24 md:bottom-20 md:left-80 w-[50%] md:w-[29%] lg:w-[21%] lg:left-36 lg:bottom-36 lg:bottom-40 bg-transparent h-28 md:h-34 lg:h-40 outline-none'>{error}</p>
+		  <p className='absolute text-red-500 mb-2 left-28 bottom-24 md:bottom-20 md:left-80 w-[50%] md:w-[29%] lg:w-[21%] lg:left-36 lg:bottom-36 lg:bottom-40 bg-transparent h-28 md:h-34 lg:h-40 outline-none'>{error}</p>
           <textarea placeholder='Enter Text...' className='absolute left-28 bottom-20 md:bottom-16 md:left-80 w-[50%] md:w-[29%] lg:w-[21%] lg:left-36 lg:bottom-36 bg-transparent h-28 md:h-34 lg:h-40 outline-none' onChange={handleLanguageDetection}></textarea>
         </div>
       </form>

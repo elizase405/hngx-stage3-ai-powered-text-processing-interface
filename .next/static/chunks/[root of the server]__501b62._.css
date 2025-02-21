@@ -1322,6 +1322,11 @@ img, video {
   padding-right: 5rem;
 }
 
+.py-3 {
+  padding-top: .75rem;
+  padding-bottom: .75rem;
+}
+
 .pt-4 {
   padding-top: 1rem;
 }
@@ -1332,6 +1337,26 @@ img, video {
 
 .pr-20 {
   padding-right: 5rem;
+}
+
+.pb-4 {
+  padding-bottom: 1rem;
+}
+
+.pb-3 {
+  padding-bottom: .75rem;
+}
+
+.pb-5 {
+  padding-bottom: 1.25rem;
+}
+
+.pt-2 {
+  padding-top: .5rem;
+}
+
+.pt-1 {
+  padding-top: .25rem;
 }
 
 .text-center {
@@ -1387,6 +1412,11 @@ img, video {
 .text-red-800 {
   --tw-text-opacity: 1;
   color: rgb(153 27 27 / var(--tw-text-opacity, 1));
+}
+
+.text-red-500 {
+  --tw-text-opacity: 1;
+  color: rgb(239 68 68 / var(--tw-text-opacity, 1));
 }
 
 .antialiased {
@@ -1850,6 +1880,14 @@ img, video {
 
   .lg\:bottom-40 {
     bottom: 10rem;
+  }
+
+  .lg\:top-48 {
+    top: 12rem;
+  }
+
+  .lg\:top-52 {
+    top: 13rem;
   }
 
   .lg\:m-4 {
