@@ -9,6 +9,7 @@ export default function Home() {
 	const [ textColor, setTextColor ] = useState('#000');
 	const [ darkMode, setDarkMode ] = useState(false);
 	const [ error, setError ] = useState('');
+	const [ langError, setLangError ] = useState('');
 	const [ inputText, setInputText ] = useState('');
 	const [ outputText, setOutputText ] = useState('');
 	const [ loading, setLoading ] = useState(false);
@@ -71,7 +72,6 @@ export default function Home() {
 				console.log(result.detectedLanguage, result.confidence);
 			}*/
 		} catch(err) {
-			setError('Error detecting language')
 			console.error('Error detecting language: ', err);
 		}
 	}
@@ -79,8 +79,12 @@ export default function Home() {
 	const handleLanguageTranslation = async (e) => {
 		e.preventDefault()
 		if (inputText.trim() === '') {
-			setError('Please Input text!')
-			setTimeout(() => setError(''), 3000)
+			setError('Please Input Text!')
+			setLangError('Error detecting language')
+			setTimeout(() => {
+				setError('');
+				setLangError('')
+			}, 3000)
 		} else {
 			setLoading(true);
 			try {
@@ -138,9 +142,9 @@ export default function Home() {
 	return (
     <div className='min-w-full min-h-full lg:h-screen' style={{background: `${bgColor}`, color: `${textColor}`}}>
       <h1 className='text-4xl lg:text-7xl font-[poppins] text-center pt-4 lg:absolute lg:left-32 lg:top-32'>Translator</h1>
-	  {error === ''
-		? <p className='font-[poppins] text-center pt-1 pb-5 lg:absolute lg:left-32 lg:top-52'>Detected Language: {detectedLanguage}</p>
-		: <p className='font-[poppins] text-center text-red-500 pt-1 pb-5 lg:absolute lg:left-32 lg:top-52'>Detected Language: {error}</p>}
+	  {langError === ''
+		? <p className='font-[poppins] text-center pt-1 md:pb-5 lg:absolute lg:left-32 lg:top-52'>Detected Language: {detectedLanguage}</p>
+		: <p className='font-[poppins] text-center pt-1 md:pb-5 lg:absolute lg:left-32 lg:top-52'><span className='text-red-500'>{langError}</span></p>}
       <form className='w-full flex flex-col items-center justify-between'>
 		{darkMode 
 			? <button onClick={handleDarkMode} className='absolute top-6 right-0 md:block lg:self-end mx-4 lg:m-4'><FaMoon size={20} /></button>
