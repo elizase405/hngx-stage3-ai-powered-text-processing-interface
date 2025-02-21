@@ -74,12 +74,9 @@ export default function Home() {
 			console.error('Error detecting language: ', err);
 		}
 	}
-	const handleSelectedLanguage = (e) => {
-		setSelectedLanguage(e.target.value);
-		console.log(selectedLanguage);
-	}
+
 	const handleLanguageTranslation = async (e) => {
-		e.preventDefault();
+		e.preventDefault()
 		if (inputText.trim() === '') {
 			setError('Please Input text!')
 			setTimeout(() => setError(''), 3000)
@@ -100,7 +97,7 @@ export default function Home() {
 							},
 						})
 					} catch (err) {
-						setOutputText('Cannot Translate unknown Language')
+						setOutputText('Cannot Translate unknown Language!')
 					}
 				}
 				const translatorCapabilities = await self.ai.translator.capabilities();
@@ -110,7 +107,9 @@ export default function Home() {
 					setOutputText(await translator.translate(inputText));
 				}
 			} catch (err) {
-				setOutputText('Error translating')
+				setOutputText('Error translating!')
+				setTimeout(() => setOutputText(''))
+				alert('Error translating!')
 			}
 			setLoading(false);
 		}
@@ -118,8 +117,7 @@ export default function Home() {
 
 	const handleLanguageSummarizing = (e) => {
 		e.preventDefault();
-		() => setBgColor('#1b1b1f')
-		alert('active!')
+		setOutputText('Summarizer not available!')
 	}
 	const handleDarkMode = (e) => {
 		e.preventDefault()
@@ -127,7 +125,6 @@ export default function Home() {
 		setSVGColor('#29292b')
 		setTextColor('#FFF')
 		setDarkMode(!darkMode)
-		console.log('dark')
 	}
 	const handleLightMode = (e) => {
 		e.preventDefault();
@@ -135,7 +132,6 @@ export default function Home() {
 		setSVGColor('#ECCBD9')
 		setTextColor('#000')
 		setDarkMode(!darkMode)
-		console.log('light')
 	}
 
 	return (
@@ -143,8 +139,8 @@ export default function Home() {
       <h1 className='text-4xl lg:text-7xl font-[poppins] text-center py-4 lg:absolute lg:left-32 lg:top-32'>Translator</h1>
       <form className='w-full flex flex-col items-center justify-between'>
 		{darkMode 
-			? <button onClick={handleDarkMode} className='absolute top-6 right-0 md:block lg:self-end mx-4 lg:m-4'><IoSunnyOutline size={20}/></button>
-			: <button onClick={handleLightMode} className='absolute top-6 right-0 md:block lg:self-end mx-4 lg:m-4'><FaMoon size={20} /></button>}
+			? <button onClick={handleDarkMode} className='absolute top-6 right-0 md:block lg:self-end mx-4 lg:m-4'><FaMoon size={20} /></button>
+			: <button onClick={handleLightMode} className='absolute top-6 right-0 md:block lg:self-end mx-4 lg:m-4'><IoSunnyOutline size={20}/></button>}
         <div className='lg:w-[95%] relative lg:mt-8'>
           <svg
             viewBox='0 0 600 400' xmlns='http://www.w3.org/2000/svg' fill={`${svgColor}`} stroke='#fff' 
@@ -155,7 +151,7 @@ export default function Home() {
         </div>
         <div className='md:my-10 lg:my-0 flex text-base md:text-lg text-center'>
           {loading === false && 
-            <select onChange={handleSelectedLanguage} defaultValue={selectedLanguage} 
+            <select onChange={(e) => setSelectedLanguage(e.target.value)} defaultValue={selectedLanguage} 
               className='border border-[#fff] drop-shadow-lg w-20 h-20 md:w-24 md:h-24 p-1 lg:absolute lg:top-32 lg:left-1/2 rounded-full bg-[#ECCBD9] outline-none appearance-none cursor-pointer text-center' style={{background: `${svgColor}`}}>
               <option value='en'>English</option>
               <option value='pt'>Portuguese</option>
@@ -164,11 +160,14 @@ export default function Home() {
               <option value='tr'>Turkish</option>
               <option value='fr'>French</option>
             </select>}
-          {loading 
-            ? <div>
-                <svg viewBox='0 0 1200 200' xmlns='http://www.w3.org/2000/svg' fill={`${svgColor}`} className='stroke-white stroke-4 drop-shadow-lg lg:absolute lg:top-60 lg:left-[630px] animate-startPulse'><circle cx='40' cy='160' r='25' /></svg>
+          {loading ? <div>
+                <svg viewBox='0 0 1200 200' xmlns='http://www.w3.org/2000/svg' fill={`${svgColor}`} className='stroke-white stroke-4 drop-shadow-lg lg:absolute lg:top-60 lg:left-[630px] animate-startPulse'><circle cx='40' cy='160' r='35' /></svg>
                 <svg viewBox='0 0 1200 200' xmlns='http://www.w3.org/2000/svg' fill={`${svgColor}`} className='stroke-white stroke-4 drop-shadow-lg lg:absolute lg:top-[220px] lg:left-[720px] animate-startPulse'><circle cx='40' cy='160' r='25' /></svg>
                 <svg viewBox='0 0 1200 200' xmlns='http://www.w3.org/2000/svg' fill={`${svgColor}`} className='stroke-white stroke-4 drop-shadow-lg lg:absolute lg:top-[200px] lg:left-[810px] animate-startPulse'><circle cx='40' cy='160' r='25' /></svg>
+				{/*Small Screen Loading Animation*/}
+				<svg viewBox='0 0 1200 200' xmlns='http://www.w3.org/2000/svg' fill={`${svgColor}`} stroke={`${textColor}`} className='stroke-4 drop-shadow-lg absolute top-72 left-30 animate-startPulse lg:hidden'><circle cx='40' cy='160' r='35' /></svg>
+				<svg viewBox='0 0 1200 200' xmlns='http://www.w3.org/2000/svg' fill={`${svgColor}`} stroke={`${textColor}`} className='stroke-4 drop-shadow-lg absolute top-72 left-52 animate-startPulse md:hidden'><circle cx='40' cy='160' r='35' /></svg>
+				<svg viewBox='0 0 1200 200' xmlns='http://www.w3.org/2000/svg' fill={`${svgColor}`} stroke={`${textColor}`} className='stroke-4 drop-shadow-lg absolute top-72 mt-4 left-72 animate-startPulse md:hidden'><circle cx='40' cy='160' r='35' /></svg>
               </div>
             : <button className='border border-[#fff] drop-shadow-lg w-20 h-20 md:w-24 md:h-24 p-1 lg:absolute lg:top-64 lg:left-1/2 rounded-full bg-[#ECCBD9] outline-none mx-4 md:mx-6 lg:mx-0' style={{background: `${svgColor}`}} onClick={handleLanguageTranslation}>Translate</button>}
           {loading === false && 
